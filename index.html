@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestoría El Mahi | Extranjería, Visados y Trámites DGT en Murcia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8B0000;
+      --primary-light: #A81313;
+      --primary-dark: #5C0000;
+      --accent-gold: #F1BF00;
+      --dark: #1E242B;
+      --gray: #4B5563;
+      --light-bg: #F9F5F5;
+      --card-tint: #F6ECEC;
+      --white: #FFFFFF;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1EBE5D;
+      --success: #15803D;
+      --border: #E5D5D5;
+      --shadow: 0 10px 25px rgba(139, 0, 0, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', 'Cairo', sans-serif;
+      background-color: var(--light-bg);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Montserrat', sans-serif;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--primary-dark);
+      color: var(--white);
+      font-size: 0.85rem;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-bar a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-bar-info {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: var(--white);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    /* Brand Logo Replica */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .em-logo-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      position: relative;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .em-logo-circle span.em-letters {
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .em-logo-circle small {
+      font-size: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .brand-text p {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 1px;
+    }
+
+    /* Nav Links */
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.main-nav button {
+      background: transparent;
+      border: none;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--dark);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    nav.main-nav button:hover,
+    nav.main-nav button.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: flex;
+      background: var(--card-tint);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      border-radius: 6px;
+      color: var(--dark);
+      transition: 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Page Container */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--white) 0%, #FDF2F2 60%, #F4DADA 100%);
+      border-bottom: 5px solid var(--primary);
+      padding: 50px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge-spain {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: var(--white);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .spain-flag {
+      display: inline-block;
+      width: 22px;
+      height: 14px;
+      background: linear-gradient(to bottom, #AA151B 25%, #F1BF00 25%, #F1BF00 75%, #AA151B 75%);
+      border-radius: 2px;
+    }
+
+    .hero h2 {
+      font-size: 2.75rem;
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--dark);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .hero h2 span {
+      color: var(--primary);
+      display: block;
+    }
+
+    .hero p.lead {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    /* Hero Visual Card (Storefront / Identity Card) */
+    .hero-visual {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 20px 45px rgba(139, 0, 0, 0.14);
+      border-top: 8px solid var(--primary);
+      position: relative;
+    }
+
+    .storefront-banner {
+      background: linear-gradient(135deg, #9C1010, #690000);
+      color: white;
+      padding: 22px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .storefront-banner h3 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .storefront-banner p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .window-services-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .window-item {
+      background: var(--card-tint);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 4px solid var(--primary);
+    }
+
+    html[dir="rtl"] .window-item {
+      border-left: none;
+      border-right: 4px solid var(--primary);
+    }
+
+    /* Section Headings */
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header .pill {
+      background: var(--primary);
+      color: var(--white);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: inline-block;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--dark);
+      text-transform: uppercase;
+    }
+
+    .section-header h2 span {
+      color: var(--primary);
+    }
+
+    .section-header p {
+      color: var(--gray);
+      max-width: 700px;
+      margin: 10px auto 0;
+      font-size: 1.05rem;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 30px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--card-tint);
+      color: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+      font-weight: 900;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    /* Process Ribbon (Matches Flyer Maroon Banner) */
+    .process-banner {
+      background: var(--primary);
+      color: var(--white);
+      padding: 24px 30px;
+      border-radius: var(--radius);
+      margin: 35px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .process-banner h3 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    /* Steps List (Matches Flyer Icon Rows) */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-item {
+      background: var(--white);
+      padding: 16px 20px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .step-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--card-tint);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .step-item strong {
+      display: block;
+      color: var(--dark);
+      font-size: 1rem;
+    }
+
+    .step-item span {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Highlight Banner: Regularización 2026 */
+    .regularizacion-box {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF2F2 100%);
+      border: 3px solid var(--primary);
+      border-radius: 20px;
+      padding: 35px;
+      margin-bottom: 45px;
+      box-shadow: 0 15px 35px rgba(139, 0, 0, 0.12);
+    }
+
+    .favorable-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--success);
+      color: var(--white);
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* Pricing Cards for DGT Canje */
+    .price-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 30px;
+      border: 2px solid var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .price-tag {
+      background: var(--primary);
+      color: var(--white);
+      font-size: 2.2rem;
+      font-weight: 900;
+      padding: 16px 26px;
+      border-radius: 14px;
+      white-space: nowrap;
+    }
+
+    .include-exclude {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 25px 0;
+    }
+
+    .inc-box {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 18px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 700;
+      color: #065F46;
+    }
+
+    .exc-box {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      padding: 18px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 700;
+      color: #991B1B;
+    }
+
+    /* Resoluciones Proof Card */
+    .proof-card {
+      background: var(--white);
+      border-left: 6px solid var(--success);
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    html[dir="rtl"] .proof-card {
+      border-left: none;
+      border-right: 6px solid var(--success);
+    }
+
+    /* Contact Form & Locations */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--white);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Footer (Matches Maroon Bottom Strip on All Flyers) */
+    footer {
+      background: var(--primary);
+      color: var(--white);
+      padding: 50px 20px 25px;
+      margin-top: 60px;
+      border-top: 6px solid var(--primary-dark);
+    }
+
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 35px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .footer h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .footer a {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      max-width: 1240px;
+      margin: 20px auto 0;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--whatsapp);
+      color: var(--white);
+      padding: 14px 22px;
+      border-radius: 50px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 999;
+      transition: transform 0.2s;
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.05);
+      background: var(--whatsapp-dark);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .contact-grid, .grid-2, .include-exclude {
+        grid-template-columns: 1fr;
+      }
+      .hero h2 {
+        font-size: 2.1rem;
+      }
+      nav.main-nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        padding: 20px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        border-top: 2px solid var(--primary);
+      }
+      nav.main-nav.open {
+        display: flex;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP CONTACT BAR -->
+  <div class="top-bar">
+    <div class="top-bar-info">
+      <span>📍 Paseo Villa Esperanza, 11 & Calle Los Albaladejos, 2 — Torre Pacheco, Murcia 30700</span>
+      <span>✉️ <a href="mailto:gestoriaelmahi@gmail.com">gestoriaelmahi@gmail.com</a></span>
+    </div>
+    <div>
+      <span>📱 WhatsApp: <a href="https://wa.me/34624089118" target="_blank">+34 624 089 118</a></span>
+    </div>
+  </div>
+
+  <!-- HEADER & MULTI-PAGE NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('inicio')">
+        <div class="em-logo-circle">
+          <small>GESTORÍA</small>
+          <span class="em-letters">EM</span>
+          <small>EL MAHI</small>
+        </div>
+        <div class="brand-text">
+          <h1>Gestoría El Mahi</h1>
+          <p data-i18n="brand_sub">ESPAÑA • MURCIA</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="mainNav">
+        <button onclick="navigateTo('inicio')" id="nav-inicio" class="active" data-i18n="nav_home">Inicio</button>
+        <button onclick="navigateTo('extranjeria')" id="nav-extranjeria" data-i18n="nav_ext">Extranjería & 2026</button>
+        <button onclick="navigateTo('visados')" id="nav-visados" data-i18n="nav_visas">Visados</button>
+        <button onclick="navigateTo('trafico')" id="nav-trafico" data-i18n="nav_dgt">Trámites DGT</button>
+        <button onclick="navigateTo('servicios')" id="nav-servicios" data-i18n="nav_other">Otros Servicios</button>
+        <button onclick="navigateTo('contacto')" id="nav-contacto" data-i18n="nav_contact">Contacto</button>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLang('es')" id="btn-es">ES</button>
+          <button class="lang-btn" onclick="setLang('fr')" id="btn-fr">FR</button>
+          <button class="lang-btn" onclick="setLang('ar')" id="btn-ar">عربي</button>
+        </div>
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 1: INICIO ==================== -->
+  <section id="page-inicio" class="page-section active">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="badge-spain">
+            <span class="spain-flag"></span>
+            <span data-i18n="hero_badge">TU PROYECTO EN ESPAÑA COMIENZA AQUÍ</span>
+          </div>
+          <h2 data-i18n="hero_title">
+            GESTORÍA <span>EL MAHI</span>
+          </h2>
+          <p class="lead" data-i18n="hero_lead">
+            Gestión integral presencial y online en toda España. Especialistas en Extranjería, Regularización Extraordinaria 2026, Visados de Nómada Digital y Estudios, y Trámites de Tráfico ante la DGT.
+          </p>
+          <div class="hero-buttons">
+            <a href="https://wa.me/34624089118" target="_blank" class="btn btn-whatsapp">
+              <span>💬</span> <span data-i18n="btn_wa">Contáctanos por WhatsApp</span>
+            </a>
+            <button onclick="navigateTo('extranjeria')" class="btn btn-primary" data-i18n="btn_explore">
+              Ver Todos los Servicios
+            </button>
+          </div>
+        </div>
+
+        <!-- Storefront Identity Replica Card -->
+        <div class="hero-visual">
+          <div class="storefront-banner">
+            <h3>GESTORÍA EL MAHI</h3>
+            <p data-i18n="store_sub">NOS ENCARGAMOS DE TODO EL PROCESO • PRESENCIAL Y ONLINE</p>
+          </div>
+          <div class="window-services-list">
+            <div class="window-item">🪪 <span data-i18n="srv_ext">Extranjería</span></div>
+            <div class="window-item">🇪🇸 <span data-i18n="srv_nac">Nacionalidad</span></div>
+            <div class="window-item">✈️ <span data-i18n="srv_vis">Visados</span></div>
+            <div class="window-item">🚗 <span data-i18n="srv_tra">Tráfico DGT</span></div>
+            <div class="window-item">🎓 <span data-i18n="srv_hom">Homologaciones</span></div>
+            <div class="window-item">📄 <span data-i18n="srv_trd">Traducción Jurada</span></div>
+            <div class="window-item">🏛️ <span data-i18n="srv_seg">Seguridad Social</span></div>
+            <div class="window-item">📁 <span data-i18n="srv_adm">Servicios Administrativos</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Quick Access Cards to Pages -->
+      <div class="section-header">
+        <span class="pill" data-i18n="home_areas_pill">ÁREAS DE ESPECIALIZACIÓN</span>
+        <h2 data-i18n="home_areas_title">NUESTRAS <span>SOLUCIONES</span></h2>
+        <p data-i18n="home_areas_desc">Selecciona una categoría para consultar requisitos, procedimientos y tarifas completas.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">✅</div>
+          <h3 data-i18n="card_reg_title">Regularización Extraordinaria 2026</h3>
+          <p data-i18n="card_reg_desc">التسوية الجماعية — Seguimos recibiendo resoluciones favorables. Acompañamiento completo desde el estudio hasta tu TIE.</p>
+          <br>
+          <button onclick="navigateTo('extranjeria')" class="btn btn-outline" data-i18n="btn_more">Ver Detalles →</button>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💻</div>
+          <h3 data-i18n="card_nomad_title">Visado de Nómada Digital</h3>
+          <p data-i18n="card_nomad_desc">Vive y trabaja en remoto desde España para empresas o clientes extranjeros. Incluye solicitud para cónyuge e hijos.</p>
+          <br>
+          <button onclick="navigateTo('visados')" class="btn btn-outline" data-i18n="btn_more">Ver Detalles →</button>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <h3 data-i18n="card_study_title">Visados de Estudios</h3>
+          <p data-i18n="card_study_desc">Gestión completa de tu visado de estudios para España, traducción de documentos y trámites posteriores a tu llegada.</p>
+          <br>
+          <button onclick="navigateTo('visados')" class="btn btn-outline" data-i18n="btn_more">Ver Detalles →</button>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🪪</div>
+          <h3 data-i18n="card_ext_title">Trámites de Extranjería</h3>
+          <p data-i18n="card_ext_desc">Arraigos, reagrupación familiar, renovaciones, nacionalidad española, toma de huellas TIE y recursos administrativos.</p>
+          <br>
+          <button onclick="navigateTo('extranjeria')" class="btn btn-outline" data-i18n="btn_more">Ver Detalles →</button>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🚗</div>
+          <h3 data-i18n="card_canje_title">Canje de Permiso de Conducir</h3>
+          <p data-i18n="card_canje_desc">Permiso B (150 €) y Permiso C/D (220 €) con tasa DGT incluida. Nos encargamos de todo el proceso ante Tráfico.</p>
+          <br>
+          <button onclick="navigateTo('trafico')" class="btn btn-outline" data-i18n="btn_more">Ver Tarifas →</button>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3 data-i18n="card_dgt_title">Gestión de Trámites DGT</h3>
+          <p data-i18n="card_dgt_desc">Matriculaciones, transferencias de coches, bajas temporales/definitivas, duplicados e informes de vehículos.</p>
+          <br>
+          <button onclick="navigateTo('trafico')" class="btn btn-outline" data-i18n="btn_more">Ver Detalles →</button>
+        </div>
+      </div>
+
+      <!-- Resoluciones Favorables Section -->
+      <div style="margin-top: 60px;">
+        <div class="section-header">
+          <span class="favorable-tag">✔ RESOLUCIONES FAVORABLES</span>
+          <h2 style="margin-top:12px;" data-i18n="proof_title">RESULTADOS <span>REALES</span></h2>
+          <p data-i18n="proof_desc">Miles de personas ya han regularizado su situación y obtenido sus autorizaciones con Gestoría El Mahi.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="proof-card">
+            <span class="favorable-tag">✔ FAVORABLE</span>
+            <h4 style="margin: 12px 0 6px; font-weight:800;">Autorización de Residencia Inicial — Teletrabajadores de Carácter Internacional (Nómada Digital)</h4>
+            <p style="font-size:0.9rem; color:var(--gray);">Ministerio de Inclusión, Seguridad Social y Migraciones • Dirección General de Gestión Migratoria. Resolución estimada favorablemente conforme a la Ley 14/2013.</p>
+          </div>
+          <div class="proof-card">
+            <span class="favorable-tag">✔ FAVORABLE</span>
+            <h4 style="margin: 12px 0 6px; font-weight:800;">Regularización Extraordinaria España 2026 (التسوية الجماعية)</h4>
+            <p style="font-size:0.9rem; color:var(--gray);">Delegación del Gobierno • Área de Extranjería. Concesión de autorización de residencia temporal por circunstancias excepcionales.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: EXTRANJERÍA & REGULARIZACIÓN 2026 ==================== -->
+  <section id="page-extranjeria" class="page-section">
+    <div class="container">
+      <!-- Regularización Extraordinaria 2026 Highlight -->
+      <div class="regularizacion-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:20px;">
+          <div>
+            <span class="favorable-tag">✔ FAVORABLES • ESPAÑA 2026</span>
+            <h2 style="font-size:2rem; font-weight:900; color:var(--primary); margin-top:10px;">
+              REGULARIZACIÓN EXTRAORDINARIA ESPAÑA 2026
+            </h2>
+            <h3 style="font-size:1.5rem; font-weight:800; color:var(--dark);">
+              التسوية الجماعية — TASWIYA JAMA3IA
+            </h3>
+          </div>
+          <a href="https://wa.me/34624089118" target="_blank" class="btn btn-whatsapp">
+            💬 <span data-i18n="btn_wa_consult">Consultar mi caso por WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="process-banner" style="margin: 20px 0;">
+          <div>
+            <h3>✔ ¡SEGUIMOS RECIBIENDO RESOLUCIONES FAVORABLES!</h3>
+            <p>ما زلنا نتوصل بقرارات إيجابية! • Miles de personas ya han regularizado su situación.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="step-item">
+            <div class="step-badge">👥</div>
+            <div>
+              <strong>Te acompañamos en todo el proceso</strong>
+              <span>نرافقك في جميع مراحل العملية</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge">📂</div>
+            <div>
+              <strong>Seguimiento del expediente</strong>
+              <span>متابعة الملف</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge">🪪</div>
+            <div>
+              <strong>Trámites posteriores a la concesión</strong>
+              <span>الإجراءات بعد الحصول على القرار</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge">ℹ️</div>
+            <div>
+              <strong>Asesoramiento personalizado</strong>
+              <span>استشارة مخصصة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Trámites de Extranjería -->
+      <div class="section-header">
+        <span class="pill">GESTIÓN COMPLETA PRESENCIAL Y ONLINE</span>
+        <h2>TRÁMITES DE <span>EXTRANJERÍA</span> EN ESPAÑA</h2>
+        <p>Te acompañamos en todo el proceso • Démarches d'immigration en Espagne • إجراءات الهجرة في إسبانيا</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">🪪</div>
+          <h3>Autorizaciones de Residencia</h3>
+          <p>Por trabajo, estudios, reagrupación familiar, etc.<br><small><em>Autorisations de séjour • تصاريح الإقامة</em></small></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <h3>Renovaciones y Modificaciones</h3>
+          <p>De residencia y trabajo.<br><small><em>Renouvellements et modifications • تجديد وتعديل تصاريح الإقامة والعمل</em></small></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">👨‍👩‍👧‍👦</div>
+          <h3>Reagrupación Familiar</h3>
+          <p>Familiares de residentes y ciudadanos.<br><small><em>Regroupement familial • لم الشمل العائلي</em></small></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <h3>Estancia por Estudios</h3>
+          <p>Solicitud, renovación y cambio a residencia y trabajo.<br><small><em>Séjour pour études • الإقامة الدراسية</em></small></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3>Arraigos</h3>
+          <p>Social, sociolaboral, socioformativo y familiar.<br><small><em>Ancrages • التسوية (الترسخ)</em></small></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🇪🇸</div>
+          <h3>Nacionalidad Española</h3>
+          <p>Por residencia, opción, carta de naturaleza, etc.<br><small><em>Nationalité espagnole • الجنسية الإسبانية</em></small></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🖐️</div>
+          <h3>TIE y Toma de Huellas</h3>
+          <p>Citas, renovaciones y duplicados.<br><small><em>TIE et prise d'empreintes • بطاقة الإقامة وأخذ البصمات</em></small></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚖️</div>
+          <h3>Recursos y Escritos</h3>
+          <p>Alegaciones, recursos, subsanaciones.<br><small><em>Recours et démarches écrites • الطعون والكتابات الإدارية</em></small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: VISADOS (NÓMADA DIGITAL & ESTUDIOS) ==================== -->
+  <section id="page-visados" class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill">VIVE, ESTUDIA Y TRABAJA DESDE ESPAÑA</span>
+        <h2>GESTIÓN DE <span>VISADOS</span> PARA ESPAÑA</h2>
+        <p>Nos encargamos de todo el proceso desde tu país de origen hasta tu llegada y obtención de TIE en España.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Visado de Nómada Digital -->
+        <div class="card" style="border-top: 6px solid var(--primary);">
+          <span class="badge-spain"><span class="spain-flag"></span> TELETRABAJO INTERNACIONAL</span>
+          <h3 style="font-size:1.7rem; margin-bottom:12px;">VISADO DE NÓMADA DIGITAL</h3>
+          <p style="margin-bottom:20px;"><strong>Reside en España y trabaja en remoto.</strong> Ideal para freelancers, emprendedores, teletrabajadores y profesionales del digital.</p>
+
+          <div class="step-list" style="margin-bottom:25px;">
+            <div class="step-item">
+              <div class="step-badge">🏠</div>
+              <div>
+                <strong>VIVE EN ESPAÑA</strong>
+                <span>Residencia legal para disfrutar de una gran calidad de vida.</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">💻</div>
+              <div>
+                <strong>TRABAJA EN REMOTO</strong>
+                <span>Para empresas o clientes fuera de España.</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">👨‍👩‍👧‍👦</div>
+              <div>
+                <strong>INCLUYE A TU FAMILIA</strong>
+                <span>Puedes solicitarlo también para tu cónyuge e hijos.</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">☀️</div>
+              <div>
+                <strong>UNA MEJOR CALIDAD DE VIDA</strong>
+                <span>Disfruta del clima, la cultura y todas las oportunidades en España.</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/34624089118?text=Hola,%20quiero%20información%20sobre%20el%20Visado%20de%20Nómada%20Digital" target="_blank" class="btn btn-whatsapp" style="width:100%;">
+            💬 Solicitar Estudio Nómada Digital
+          </a>
+        </div>
+
+        <!-- Visados de Estudios -->
+        <div class="card" style="border-top: 6px solid var(--dark);">
+          <span class="badge-spain" style="background:var(--dark);"><span class="spain-flag"></span> تأشيرات الدراسة • VISAS D'ÉTUDES</span>
+          <h3 style="font-size:1.7rem; margin-bottom:12px;">VISADOS DE ESTUDIOS</h3>
+          <p style="margin-bottom:20px;"><strong>Se gestiona todo el proceso.</strong> Acompañamiento integral para estudiantes internacionales que desean estudiar en España.</p>
+
+          <div class="step-list" style="margin-bottom:25px;">
+            <div class="step-item">
+              <div class="step-badge">1</div>
+              <div>
+                <strong>Estudio personalizado de tu perfil</strong>
+                <span>دراسة شخصية لملفك وتحديد الأنسب لك</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">2</div>
+              <div>
+                <strong>Lista completa de documentación</strong>
+                <span>لائحة كاملة بالوثائق المطلوبة</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">3</div>
+              <div>
+                <strong>Traducción de documentos si es necesario</strong>
+                <span>ترجمة الوثائق إذا لزم الأمر</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">4</div>
+              <div>
+                <strong>Preparación y presentación del expediente</strong>
+                <span>تحضير وتقديم الملف</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">5</div>
+              <div>
+                <strong>Seguimiento del proceso</strong>
+                <span>متابعة الملف</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">6</div>
+              <div>
+                <strong>Asesoramiento después de tu llegada (TIE y trámites posteriores)</strong>
+                <span>إرشادات بعد الوصول إلى إسبانيا (بطاقة الإقامة)</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/34624089118?text=Hola,%20quiero%20información%20sobre%20el%20Visado%20de%20Estudios" target="_blank" class="btn btn-primary" style="width:100%;">
+            🎓 Consultar Visado de Estudios
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4: TRÁMITES DGT & CANJE DE PERMISO ==================== -->
+  <section id="page-trafico" class="page-section">
+    <div class="container">
+      <!-- Canje de Permiso de Conducir Section -->
+      <div class="section-header">
+        <span class="pill">TU TRÁMITE DE TRÁFICO EN BUENAS MANOS</span>
+        <h2>CANJE DE <span>PERMISO DE CONDUCIR</span> ANTE LA DGT</h2>
+        <p>Échange de permis de conduire (DGT) • استبدال رخصة القيادة لدى DGT</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="price-card">
+          <div>
+            <span style="font-size:0.85rem; font-weight:800; color:var(--primary);">🚗 TURISMOS • السيارات الخاصة</span>
+            <h3 style="font-size:1.5rem; font-weight:900; margin:6px 0;">PERMISO B</h3>
+            <p style="font-size:0.9rem; color:var(--gray);">Voitures particulières • رخصة B</p>
+          </div>
+          <div class="price-tag">150 €</div>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span style="font-size:0.85rem; font-weight:800; color:var(--primary);">🚛 CAMIONES Y AUTOBUSES • الشاحنات والحافلات</span>
+            <h3 style="font-size:1.5rem; font-weight:900; margin:6px 0;">PERMISO C / D</h3>
+            <p style="font-size:0.9rem; color:var(--gray);">Camions et autobus • رخصة C / D</p>
+          </div>
+          <div class="price-tag">220 €</div>
+        </div>
+      </div>
+
+      <div class="include-exclude">
+        <div class="inc-box">
+          <span style="font-size:1.6rem;">✅</span>
+          <div>
+            <div>INCLUYE EL PAGO DE LA TASA DGT</div>
+            <small>Inclut le paiement de la taxe DGT • يشمل دفع رسوم DGT</small>
+          </div>
+        </div>
+        <div class="exc-box">
+          <span style="font-size:1.6rem;">❌</span>
+          <div>
+            <div>NO INCLUYE LA PRUEBA PSICOFÍSICA</div>
+            <small>N'inclut pas la visite médicale psychotechnique • لا يشمل الفحص الطبي النفسي</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Steps Canje -->
+      <div class="grid-4" style="margin-bottom: 50px;">
+        <div class="card">
+          <div class="card-icon">1</div>
+          <h3>Estudio de tu caso</h3>
+          <p>Analyse de votre dossier • دراسة ملفك</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">2</div>
+          <h3>Preparación de documentación</h3>
+          <p>Préparation des documents • تحضير الوثائق</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">3</div>
+          <h3>Presentación ante la DGT</h3>
+          <p>Dépôt du dossier auprès de la DGT • تقديم الملف</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">4</div>
+          <h3>Seguimiento hasta obtener permiso</h3>
+          <p>Suivi jusqu'à l'obtention • متابعة حتى الحصول على رخصتك الجديدة</p>
+        </div>
+      </div>
+
+      <!-- All DGT Services -->
+      <div class="process-banner">
+        <h3>🚗 GESTIÓN DE TRÁMITES DE TRÁFICO ANTE LA DGT</h3>
+        <span>NOS ENCARGAMOS DE TODO EL PROCESO • نتكفل بجميع مراحل العملية</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <h3>Matriculaciones de Vehículos</h3>
+          <p>Immatriculations de véhicules • تسجيل السيارات</p>
+        </div>
+        <div class="card">
+          <h3>Transferencias de Coches</h3>
+          <p>Transferts de véhicules • نقل ملكية السيارات</p>
+        </div>
+        <div class="card">
+          <h3>Canjes de Permiso de Conducir</h3>
+          <p>Échange de permis de conduire • استبدال رخصة القيادة</p>
+        </div>
+        <div class="card">
+          <h3>Bajas Temporales y Definitivas</h3>
+          <p>Mises hors circulation • الشطب المؤقت أو النهائي</p>
+        </div>
+        <div class="card">
+          <h3>Duplicados y Renovaciones</h3>
+          <p>Duplicatas et renouvellements • إصدار بدل فاقد وتجديد الوثائق</p>
+        </div>
+        <div class="card">
+          <h3>Notificaciones de Venta</h3>
+          <p>Notifications de vente • إشعارات البيع</p>
+        </div>
+        <div class="card">
+          <h3>Informes de Vehículos</h3>
+          <p>Rapports de véhicules • تقارير السيارات</p>
+        </div>
+        <div class="card">
+          <h3>Otros Trámites DGT</h3>
+          <p>Autres démarches • إجراءات أخرى</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: OTROS SERVICIOS ==================== -->
+  <section id="page-servicios" class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill">GESTORÍA INTEGRAL EN MURCIA Y TODA ESPAÑA</span>
+        <h2>OTROS <span>SERVICIOS ADMINISTRATIVOS</span></h2>
+        <p>Todos los servicios disponibles en nuestra oficina de Torre Pacheco y de forma online.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <h3>Homologaciones y Equivalencias</h3>
+          <p>Gestión completa de homologación y convalidación de títulos universitarios y estudios extranjeros ante el Ministerio de Educación en España.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📄</div>
+          <h3>Traducción Jurada Oficial</h3>
+          <p>Traducciones juradas oficiales (Árabe, Francés, Español, Inglés...) válidas para Extranjería, Registros Civiles, Ministerios y Universidades.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏛️</div>
+          <h3>Seguridad Social</h3>
+          <p>Altas, bajas, número de afiliación a la Seguridad Social (NUSS), tarjeta sanitaria, prestaciones, certificados digitales y vida laboral.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📁</div>
+          <h3>Servicios Administrativos Generales</h3>
+          <p>Certificados de antecedentes penales, apostillas, citas previas, certificados digitales, empadronamiento y gestión documental ante cualquier organismo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: CONTACTO ==================== -->
+  <section id="page-contacto" class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill">ATENCIÓN PRESENCIAL Y ONLINE</span>
+        <h2>CONTÁCTANOS <span>AHORA</span></h2>
+        <p>Estamos en Torre Pacheco (Murcia) y atendemos trámites en toda España.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="card" style="margin-bottom:25px;">
+            <h3>📍 Nuestras Oficinas en Torre Pacheco, Murcia</h3>
+            <p style="margin-top:12px;"><strong>Oficina Principal:</strong><br>Paseo Villa Esperanza, 11 — Torre Pacheco, Murcia 30700</p>
+            <p style="margin-top:12px;"><strong>Oficina Extranjería & Tráfico:</strong><br>Calle Los Albaladejos, 2 — Torre Pacheco, Murcia 30700</p>
+          </div>
+
+          <div class="card">
+            <h3>📞 Canales Directos</h3>
+            <p style="margin-top:12px;"><strong>WhatsApp / Teléfono:</strong><br><a href="https://wa.me/34624089118" target="_blank" style="color:var(--primary); font-weight:800; font-size:1.2rem;">+34 624 089 118</a></p>
+            <p style="margin-top:12px;"><strong>Correos Electrónicos:</strong><br>
+              • gestoriaelmahi@gmail.com<br>
+              • visadoselmahi@gmail.com
+            </p>
+            <p style="margin-top:12px;"><strong>Instagram:</strong> @gestoria_elmahi</p>
+            <br>
+            <a href="https://wa.me/34624089118" target="_blank" class="btn btn-whatsapp" style="width:100%;">
+              💬 Iniciar Chat en WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>✉️ Envíanos tu Consulta por WhatsApp</h3>
+          <p style="margin-bottom:20px;">Rellena tus datos y te redirigiremos directamente a nuestro WhatsApp con tu consulta lista.</p>
+          <form onsubmit="sendWhatsAppForm(event)">
+            <div class="form-group">
+              <label>Nombre completo / Nom / الاسم الكامل</label>
+              <input type="text" id="f_name" required placeholder="Ej: Ahmed El Mansouri">
+            </div>
+            <div class="form-group">
+              <label>Servicio / Service / الخدمة المطلوبة</label>
+              <select id="f_service">
+                <option value="Regularización Extraordinaria 2026">Regularización Extraordinaria España 2026</option>
+                <option value="Visado de Nómada Digital">Visado de Nómada Digital</option>
+                <option value="Visado de Estudios">Visado de Estudios</option>
+                <option value="Trámites de Extranjería / Arraigo / Nacionalidad">Extranjería / Arraigo / Nacionalidad</option>
+                <option value="Canje de Permiso de Conducir (150€/220€)">Canje de Permiso de Conducir (DGT)</option>
+                <option value="Trámites de Tráfico DGT">Otros Trámites DGT</option>
+                <option value="Homologación / Traducción Jurada">Homologación / Traducción Jurada</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Mensaje / Détails / تفاصيل الطلب</label>
+              <textarea id="f_msg" rows="4" required placeholder="Cuéntanos brevemente tu caso..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              Enviar Consulta a WhatsApp →
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>GESTORÍA EL MAHI</h4>
+        <p style="font-size:0.9rem; opacity:0.9;">Tu gestoría de confianza para Extranjería, Regularización 2026, Visados para España y Trámites ante la DGT. Gestión presencial y online.</p>
+      </div>
+      <div>
+        <h4>SERVICIOS</h4>
+        <ul>
+          <li><a href="#extranjeria" onclick="navigateTo('extranjeria')">Regularización Extraordinaria 2026</a></li>
+          <li><a href="#extranjeria" onclick="navigateTo('extranjeria')">Trámites de Extranjería</a></li>
+          <li><a href="#visados" onclick="navigateTo('visados')">Visado Nómada Digital</a></li>
+          <li><a href="#visados" onclick="navigateTo('visados')">Visados de Estudios</a></li>
+          <li><a href="#trafico" onclick="navigateTo('trafico')">Canje de Permiso & DGT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>CONTACTO</h4>
+        <ul>
+          <li>📱 WhatsApp: +34 624 089 118</li>
+          <li>📍 Paseo Villa Esperanza, 11, Torre Pacheco, Murcia</li>
+          <li>📍 Calle Los Albaladejos, 2, Torre Pacheco, Murcia 30700</li>
+          <li>✉️ gestoriaelmahi@gmail.com</li>
+          <li>✉️ visadoselmahi@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Gestoría El Mahi — Todos los derechos reservados | Torre Pacheco, Murcia (España)
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/34624089118" target="_blank" class="floating-wa">
+    <span>💬</span> +34 624 089 118
+  </a>
+
+  <script>
+    // Multi-page Router
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('nav.main-nav button').forEach(btn => btn.classList.remove('active'));
+
+      const targetSection = document.getElementById('page-' + pageId);
+      const targetBtn = document.getElementById('nav-' + pageId);
+
+      if (targetSection) targetSection.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+
+      document.getElementById('mainNav').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.replaceState(null, '', '#' + pageId);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mainNav').classList.toggle('open');
+    }
+
+    // WhatsApp Form Submission
+    function sendWhatsAppForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('f_name').value;
+      const service = document.getElementById('f_service').value;
+      const msg = document.getElementById('f_msg').value;
+      const text = `Hola Gestoría El Mahi, soy *${name}*.\nMe interesa: *${service}*\nConsulta: ${msg}`;
+      window.open(`https://wa.me/34624089118?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // Multilingual Translations (ES / FR / AR)
+    const translations = {
+      es: {
+        nav_home: "Inicio",
+        nav_ext: "Extranjería & 2026",
+        nav_visas: "Visados",
+        nav_dgt: "Trámites DGT",
+        nav_other: "Otros Servicios",
+        nav_contact: "Contacto",
+        hero_badge: "TU PROYECTO EN ESPAÑA COMIENZA AQUÍ",
+        hero_title: "GESTORÍA <span>EL MAHI</span>",
+        hero_lead: "Gestión integral presencial y online en toda España. Especialistas en Extranjería, Regularización Extraordinaria 2026, Visados de Nómada Digital y Estudios, y Trámites de Tráfico ante la DGT.",
+        btn_wa: "Contáctanos por WhatsApp",
+        btn_explore: "Ver Todos los Servicios",
+        store_sub: "NOS ENCARGAMOS DE TODO EL PROCESO • PRESENCIAL Y ONLINE",
+        srv_ext: "Extranjería",
+        srv_nac: "Nacionalidad",
+        srv_vis: "Visados",
+        srv_tra: "Tráfico DGT",
+        srv_hom: "Homologaciones",
+        srv_trd: "Traducción Jurada",
+        srv_seg: "Seguridad Social",
+        srv_adm: "Servicios Administrativos",
+        home_areas_pill: "ÁREAS DE ESPECIALIZACIÓN",
+        home_areas_title: "NUESTRAS <span>SOLUCIONES</span>",
+        home_areas_desc: "Selecciona una categoría para consultar requisitos, procedimientos y tarifas completas.",
+        btn_more: "Ver Detalles →"
+      },
+      fr: {
+        nav_home: "Accueil",
+        nav_ext: "Immigration & 2026",
+        nav_visas: "Visas",
+        nav_dgt: "Démarches DGT",
+        nav_other: "Autres Services",
+        nav_contact: "Contact",
+        hero_badge: "VOTRE PROJET EN ESPAGNE COMMENCE ICI",
+        hero_title: "GESTORÍA <span>EL MAHI</span>",
+        hero_lead: "Gestion complète en présentiel et en ligne dans toute l'Espagne. Spécialistes en Immigration, Régularisation 2026, Visas Nomad Digital & Études, et Démarches DGT.",
+        btn_wa: "Contactez-nous sur WhatsApp",
+        btn_explore: "Voir Tous les Services",
+        store_sub: "NOUS GÉRONS TOUT LE PROCESSUS • EN PRÉSENTIEL ET EN LIGNE",
+        srv_ext: "Immigration",
+        srv_nac: "Nationalité",
+        srv_vis: "Visas",
+        srv_tra: "Trafic DGT",
+        srv_hom: "Homologations",
+        srv_trd: "Traduction Assermentée",
+        srv_seg: "Sécurité Sociale",
+        srv_adm: "Services Administratifs",
+        home_areas_pill: "DOMAINES D'EXPERTISE",
+        home_areas_title: "NOS <span>SOLUTIONS</span>",
+        home_areas_desc: "Sélectionnez une catégorie pour consulter les conditions, procédures et tarifs complets.",
+        btn_more: "Voir Détails →"
+      },
+      ar: {
+        nav_home: "الرئيسية",
+        nav_ext: "الهجرة والتسوية 2026",
+        nav_visas: "التأشيرات",
+        nav_dgt: "إجراءات المرور DGT",
+        nav_other: "خدمات أخرى",
+        nav_contact: "اتصل بنا",
+        hero_badge: "مشروعك في إسبانيا يبدأ من هنا",
+        hero_title: "مكتب <span>الماهي</span> للاستشارات",
+        hero_lead: "تدبير شامل حضورياً وعبر الإنترنت في جميع أنحاء إسبانيا. متخصصون في إجراءات الهجرة، التسوية الجماعية 2026، تأشيرات العمل عن بعد والدراسة، وإجراءات المرور لدى DGT.",
+        btn_wa: "تواصل معنا عبر الواتساب",
+        btn_explore: "اكتشف جميع الخدمات",
+        store_sub: "نتكفل بجميع مراحل العملية • حضورياً وعبر الإنترنت",
+        srv_ext: "إجراءات الهجرة",
+        srv_nac: "الجنسية الإسبانية",
+        srv_vis: "التأشيرات",
+        srv_tra: "المرور DGT",
+        srv_hom: "معادلة الشهادات",
+        srv_trd: "الترجمة المحلفة",
+        srv_seg: "الضمان الاجتماعي",
+        srv_adm: "الخدمات الإدارية",
+        home_areas_pill: "مجالات التخصص",
+        home_areas_title: "خدماتنا <span>المتكاملة</span>",
+        home_areas_desc: "اختر القسم المناسب للاطلاع على الشروط، مراحل الملف، والأسعار.",
+        btn_more: "التفاصيل ←"
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-' + lang).classList.add('active');
+
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    }
+
+    // Handle URL hash on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById('page-' + hash)) {
+        navigateTo(hash);
+      }
+    });
+  </script>
+</body>
+</html>
